@@ -2,94 +2,443 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Euberto Cabiling III | Profile</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <title>Euberto Cabiling · IT Student Portfolio</title>
+    <!-- modern font (Inter) & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: white;
-            text-align: center;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .container {
-            padding: 60px 20px;
+        body {
+            background: #e1eef7;  /* soft ocean background */
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1b2b40;
+            line-height: 1.5;
         }
 
-        .profile-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 15px;
-            max-width: 500px;
-            margin: auto;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        .portfolio {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            padding: 2.5rem 2.5rem;
+            box-shadow: 0 30px 50px -20px #0b3b5a40, 0 8px 20px rgba(0,30,50,0.1);
+            border: 1px solid rgba(255,255,255,0.8);
         }
 
-        h1 {
-            margin-bottom: 10px;
-            font-size: 32px;
+        /* header / personal block */
+        .personal {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #b5d1e6;
+            padding-bottom: 1.5rem;
         }
 
-        h2 {
-            margin-top: 0;
-            font-weight: normal;
-            color: #00d4ff;
+        .name-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #11435f, #1f6e9c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
-        p {
-            line-height: 1.6;
+        .info-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1.2rem;
+            margin-top: 0.8rem;
         }
 
-        .btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #00d4ff;
-            color: black;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
-
-        .btn:hover {
+        .badge {
             background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px -8px #0a3d5e;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1b4b6e;
+            border: 1px solid #cde1f0;
         }
 
-        footer {
-            margin-top: 40px;
-            font-size: 14px;
-            opacity: 0.7;
+        .badge i {
+            color: #236e9e;
+        }
+
+        /* optional contact chip (mini) */
+        .location-chip {
+            background: #ffffffd9;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 14px -8px #124b6e;
+            border: 1px solid white;
+        }
+
+        .location-chip i {
+            color: #1a6797;
+            font-size: 1.1rem;
+        }
+
+        /* objective card */
+        .objective {
+            background: rgba(255,255,255,0.7);
+            border-radius: 2rem;
+            padding: 1.8rem 2.2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 10px 18px -10px #13415a30;
+        }
+
+        .objective h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 650;
+            color: #0b3b57;
+            margin-bottom: 1rem;
+        }
+
+        .objective h2 i {
+            font-size: 2.2rem;
+            color: #22638b;
+        }
+
+        .objective p {
+            font-size: 1.2rem;
+            font-weight: 350;
+            color: #1d3347;
+            max-width: 80%;
+        }
+
+        /* two column: skills & projects */
+        .grid-half {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(6px);
+            border-radius: 2.2rem;
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 20px 30px -15px #0a2f44;
+        }
+
+        .card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.9rem;
+            font-weight: 650;
+            color: #0c3b55;
+            margin-bottom: 2rem;
+            border-left: 7px solid #1f6a9a;
+            padding-left: 1.2rem;
+        }
+
+        /* skills list (web developer focus) */
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+        }
+
+        .skill-tag {
+            background: #ffffffdb;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 6px 12px -8px #1e4f73;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+            color: #1a4a6e;
+            border: 1px solid #bed9f0;
+        }
+
+        .skill-tag i {
+            color: #1d6190;
+            width: 1.2rem;
+        }
+
+        /* project card specific */
+        .project-highlight {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #cfe2f2;
+        }
+
+        .project-icon {
+            background: #d5e9ff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #115787;
+            flex-shrink: 0;
+        }
+
+        .project-text h4 {
+            font-size: 1.6rem;
+            font-weight: 650;
+            color: #0a334d;
+        }
+
+        .project-text p {
+            font-size: 1.05rem;
+            color: #2a435b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .project-text i {
+            color: #3b789e;
+        }
+
+        /* extra note for future projects */
+        .more-projects {
+            background: #e2f0fd;
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #11537a;
+        }
+
+        /* contact block */
+        .contact-section {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 2.2rem;
+            padding: 1.8rem 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255,255,255,0.9);
+            margin-top: 0.8rem;
+        }
+
+        .contact-section h3 {
+            font-size: 2rem;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0d3851;
+            margin-right: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #1b4b6e;
+            border: 1px solid #cde1f0;
+            font-size: 1.05rem;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #1a6794;
+            width: 1.6rem;
+        }
+
+        .contact-item span {
+            color: #0a2b40;
+        }
+
+        .address-full {
+            font-style: normal;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-wave {
+            text-align: center;
+            margin-top: 2rem;
+            color: #23587b;
+            font-size: 0.95rem;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #aac6dd, transparent);
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 750px) {
+            .portfolio { padding: 2rem 1.5rem; }
+            .personal { flex-direction: column; gap: 1rem; }
+            .objective p { max-width: 100%; }
+            .grid-half { grid-template-columns: 1fr; }
+            .contact-section { flex-direction: column; align-items: flex-start; gap: 1rem; }
         }
     </style>
 </head>
 <body>
-
-    <div class="container">
-        <div class="profile-card">
-            <h1>Euberto Cabiling III</h1>
-            <h2>3rd SouthEast</h2>
-            
-            <p>
-                Welcome to my personal profile page.
-                I am passionate about technology, development, and building systems
-                that solve real-world problems.
-            </p>
-
-            <p>
-                This page is hosted using GitHub Pages.
-            </p>
-
-            <a href="https://github.com/" class="btn" target="_blank">Visit My GitHub</a>
+    <div class="portfolio">
+        <!-- PERSONAL INFORMATION (name, course, year) -->
+        <div class="personal">
+            <div class="name-section">
+                <h1>Euberto Cabiling</h1>
+                <div class="info-badges">
+                    <span class="badge"><i class="fas fa-laptop-code"></i> Bachelor of Science in Information Technology</span>
+                    <span class="badge"><i class="fas fa-calendar-check"></i> 3rd Year · Regular</span>
+                </div>
+            </div>
+            <!-- tiny contact preview (address hinted) -->
+            <div class="location-chip">
+                <i class="fas fa-map-marker-alt"></i> Tarong, Madridejos, Cebu
+            </div>
         </div>
 
-        <footer>
-            © 2026 Euberto Cabiling III | All Rights Reserved
-        </footer>
-    </div>
+        <!-- 🎯 CAREER OBJECTIVE (with focus on web developer) -->
+        <div class="objective">
+            <h2><i class="fas fa-bullseye"></i> Career Objective</h2>
+            <p>Motivated 3rd year IT student aiming to become a <strong>web developer</strong>. Eager to apply front‑end and back‑end skills in real‑world projects, and to build user‑friendly web solutions that serve local communities.</p>
+        </div>
 
+        <!-- two columns: SKILLS (web developer) and PROJECT (fishermen app) -->
+        <div class="grid-half">
+            <!-- SKILLS card – web developer oriented -->
+            <div class="card">
+                <h3><i class="fas fa-cog"></i> Web Dev Skills</h3>
+                <div class="skill-items">
+                    <span class="skill-tag"><i class="fab fa-html5"></i> HTML5</span>
+                    <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
+                    <span class="skill-tag"><i class="fas fa-code-branch"></i> Git</span>
+                    <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Responsive design</span>
+                   
+                </div>
+                <hr>
+                <div style="margin-top: 1rem; font-size: 0.95rem; color: #144e73;">
+                    <i class="fas fa-tools"></i> currently learning: Laravel & React
+                </div>
+            </div>
+
+            <!-- PROJECTS card – highlighted: fishermen app -->
+            <div class="card">
+                <h3><i class="fas fa-folder-open"></i> Featured Project</h3>
+                
+                <!-- main project: web application for fishermen -->
+                <div class="project-highlight">
+                    <div class="project-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <div class="project-text">
+                        <h4>FisherConnect · web app</h4>
+                        <p><i class="fas fa-sailboat"></i> for fishermen of Madridejos & Tarong</p>
+                        <p style="font-size: 0.95rem; margin-top: 0.3rem; color: #1f4b6e;">
+                            <i class="fas fa-check-circle"></i> weather updates · catch log · market prices
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- brief description / tech stack -->
+                <div style="background: #ffffffb0; border-radius: 1.4rem; padding: 1rem 1.3rem; margin-bottom: 1rem;">
+                    <p style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        <span><i class="fas fa-code"></i> PHP, MySQL, Leaflet map</span>
+                        <span><i class="fas fa-wind"></i> OpenWeather API</span>
+                    </p>
+                    <p style="margin-top: 0.5rem; color: #0a334f;">local cooperative portal – real‑time weather & catch sharing.</p>
+                </div>
+
+                <!-- other small project placeholder -->
+                <div class="more-projects">
+                    <i class="fas fa-plus-circle"></i> also built a simple task manager (personal project)
+                </div>
+            </div>
+        </div>
+
+        <!-- 📞 CONTACT INFORMATION (exact address + phone placeholder) -->
+        <div class="contact-section">
+            <h3><i class="fas fa-phone-alt"></i> Contact</h3>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i class="fas fa-map-pin"></i>
+                    <span class="address-full"><strong>Tarong, Madridejos, Cebu</strong> 6053</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>+63 912 3456 789</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>euberto.cabiling@example.com</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- subtle extra: social / github presence (optional, but clean) -->
+        <div style="display: flex; gap: 1.2rem; justify-content: flex-end; margin-top: 1rem;">
+            <span style="background: #f0f7fe; border-radius: 30px; padding: 0.3rem 1.2rem;"><i class="fab fa-github"></i> @eubercode</span>
+            <span style="background: #f0f7fe; border-radius: 30px; padding: 0.3rem 1.2rem;"><i class="fab fa-linkedin"></i> euberto-c</span>
+        </div>
+
+        <div class="footer-wave">
+            <i class="fas fa-water" style="color: #1a6390;"></i> Tarong · Madridejos · Cebu
+        </div>
+    </div>
 </body>
 </html>
